@@ -1,0 +1,66 @@
+---
+import picture from "../assets/pfp.webp";
+---
+
+<div class="about">
+	<div class="profile-image">
+		<div class="frame">
+			<img src={picture.src} alt="" />
+		</div>
+	</div>
+	<div class="text">
+		<p>
+			Hello and welcome to my website! I am a hobbiyst web developer and
+			hardware enthusiast.
+		</p>
+	</div>
+</div>
+
+<style>
+	.about {
+		position: relative;
+		inline-size: 100%;
+		display: flex;
+		padding-inline: 0.75rem;
+
+		> .profile-image {
+			&::before {
+				content: "";
+				position: absolute;
+				top: -6px;
+				left: 86px;
+				background-image: url("../assets/aboutme.webp");
+				inline-size: 80px;
+				block-size: 22px;
+				image-rendering: pixelated;
+			}
+
+			&::after {
+				content: "";
+				position: absolute;
+				top: 9px;
+				left: 148px;
+				inline-size: calc(100% - 148px);
+				block-size: 1px;
+				background-color: #000;
+			}
+
+			> .frame {
+				padding: 1px;
+				background-color: #64823f;
+				border: 1px solid #000;
+
+				> img {
+					border: 1px solid #000;
+				}
+			}
+		}
+
+		> .text {
+			padding-inline: 0.375rem;
+			padding-block-start: 0.875rem;
+			font-size: 12px;
+			line-height: 1.1;
+		}
+	}
+</style>

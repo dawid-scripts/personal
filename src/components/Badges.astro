@@ -1,0 +1,38 @@
+---
+import appleBadge from "../assets/badges/apple.webp";
+import astroBadge from "../assets/badges/astro.png";
+import cloudflareBadge from "../assets/badges/cloudflare.webp";
+import heliumBadge from "../assets/badges/helium.gif";
+---
+
+<div class="badges">
+	<a href="https://www.apple.com/" target="_blank">
+		<img src={appleBadge.src} alt="Made with Macintosh" />
+	</a>
+	<a href="https://astro.build/" target="_blank">
+		<img src={astroBadge.src} alt="Astro" />
+	</a>
+	<a href="https://www.cloudflare.com/" target="_blank">
+		<img src={cloudflareBadge.src} alt="Cloudflare" />
+	</a>
+	<a href="https://helium.computer/" target="_blank">
+		<img src={heliumBadge.src} alt="Helium Browser" />
+	</a>
+</div>
+
+<style>
+	.badges {
+		display: flex;
+		justify-content: space-between;
+		padding-inline: 0.75rem;
+
+		a {
+			inline-size: 88px;
+			block-size: 31px;
+
+			img {
+				image-rendering: pixelated;
+			}
+		}
+	}
+</style>

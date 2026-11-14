@@ -1,0 +1,348 @@
+---
+import About from "./About.astro";
+import Updates from "./Updates.astro";
+import Badges from "./Badges.astro";
+import NowPlaying from "./NowPlaying.svelte";
+import Hardware from "./Hardware.svelte";
+import Links from "./Links.astro";
+---
+
+<div class="main-container">
+	<div class="frame">
+		<header>
+			<div class="background">
+				<div class="letter"></div>
+				<div class="dotcom"></div>
+				<div class="line">
+					<div class="start"></div>
+					<div class="middle"></div>
+					<div class="end"></div>
+				</div>
+				<div class="line-shadow">
+					<svg
+						width="5"
+						height="5"
+						viewBox="0 0 6 6"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path d="M6 0H0L6 6V0Z" fill="currentColor" />
+					</svg>
+					<div class="middle"></div>
+					<svg
+						width="5"
+						height="5"
+						viewBox="0 0 6 6"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path d="M0 0H6L0 6V0Z" fill="currentColor" />
+					</svg>
+				</div>
+			</div>
+		</header>
+		<div class="content">
+			<main class="main">
+				<About />
+				<Updates />
+				<Badges />
+			</main>
+			<aside class="sidebar">
+				<NowPlaying />
+				<Hardware />
+				<Links />
+			</aside>
+		</div>
+		<div class="bottom">
+			<div class="container">
+				<div class="shadow">
+					<svg
+						width="4"
+						height="4"
+						viewBox="0 0 6 6"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path d="M6 6H0L6 0V6Z" fill="currentColor" />
+					</svg>
+					<div class="middle"></div>
+					<svg
+						width="4"
+						height="4"
+						viewBox="0 0 6 6"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path d="M0 6H6L0 0V6Z" fill="currentColor" />
+					</svg>
+				</div>
+				<div class="line">
+					<div class="start"></div>
+					<div class="connector"></div>
+					<div class="end"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.main-container {
+		max-inline-size: 39rem;
+		inline-size: 100%;
+		margin-inline: auto;
+		margin-block-start: 8rem;
+		padding-inline: 1rem;
+
+		> .frame {
+			position: relative;
+			inline-size: 100%;
+			block-size: 19rem;
+			background-color: #bbb;
+			border-inline: 1px solid #721717;
+			border-top: 1px solid #721717;
+			box-shadow: 0 1px 8px 2px #00000020;
+
+			&::before,
+			&::after {
+				content: "";
+				position: absolute;
+				top: 0;
+				left: 0;
+				inline-size: 100%;
+				block-size: 5px;
+				background-color: #999;
+			}
+
+			&::after {
+				top: auto;
+				bottom: 0;
+			}
+
+			> header {
+				position: relative;
+				inline-size: 100%;
+				z-index: 2;
+				> .background {
+					position: absolute;
+					inline-size: 100%;
+					top: -40px;
+					left: -1rem;
+					pointer-events: none;
+					> .letter {
+						inline-size: 55px;
+						block-size: 35px;
+						background-image: url("../assets/d.webp");
+						background-size: cover;
+						image-rendering: pixelated;
+					}
+
+					> .dotcom {
+						position: absolute;
+						left: 52px;
+						top: 5px;
+						inline-size: 171px;
+						block-size: 12px;
+						background-image: url("../assets/dawidcc.webp");
+						image-rendering: pixelated;
+						background-repeat: no-repeat;
+					}
+
+					> .line {
+						position: absolute;
+						inline-size: calc(100% + 1rem - 28px);
+						left: 52px;
+						top: 15px;
+						display: grid;
+						grid-template-columns: auto 1fr auto;
+						> .start {
+							inline-size: 186px;
+							block-size: 20px;
+							background-image: url("../assets/line-start.svg");
+						}
+
+						> .middle {
+							inline-size: 100%;
+							block-size: 20px;
+							border-block: 1px solid #fff;
+							background-color: #9b1919;
+							z-index: 2;
+						}
+
+						> .end {
+							margin-inline-start: -1px;
+							inline-size: 20px;
+							block-size: 20px;
+							background-image: url("../assets/line-end.svg");
+						}
+					}
+
+					> .line-shadow {
+						position: absolute;
+						left: 66px;
+						top: 35px;
+						inline-size: calc(100% + 1rem - 61px);
+						block-size: 10px;
+						display: flex;
+						color: #721717;
+
+						> .middle {
+							margin-inline-start: -1px;
+							inline-size: 100%;
+							block-size: 5px;
+							background-color: #721717;
+						}
+					}
+				}
+
+				> .top-bar {
+					position: absolute;
+					inline-size: auto;
+					top: -2px;
+					left: -5px;
+
+					> nav {
+						display: flex;
+						background-color: #9b1919;
+						border: 1px solid #eee;
+						> a {
+							padding-block: 0.125rem;
+							padding-inline: 0.375rem;
+							font-size: 0.625rem;
+							text-decoration: none;
+							font-size: #fff;
+							font-family: sans-serif;
+							color: #fff;
+							border-inline-end: 1px solid #eee;
+
+							&:last-child {
+								border: none;
+							}
+						}
+					}
+
+					> .bottom {
+						position: relative;
+						inline-size: 100%;
+
+						> .line {
+							position: absolute;
+							bottom: -4px;
+							display: flex;
+							color: #721717;
+							inline-size: 100%;
+
+							> .middle {
+								inline-size: 100%;
+								block-size: 4px;
+								background-color: #721717;
+							}
+						}
+
+						> .shadow {
+							position: absolute;
+							left: 5px;
+							bottom: -7px;
+							background-color: #999;
+							inline-size: calc(100% - 9px);
+							block-size: 3px;
+						}
+					}
+				}
+			}
+
+			> .content {
+				position: relative;
+				display: grid;
+				grid-template-columns: 1fr 190px;
+				block-size: 100%;
+
+				main {
+					display: flex;
+					flex-direction: column;
+					inline-size: 100%;
+					padding-block: 1rem;
+				}
+
+				aside {
+					block-size: 100%;
+					margin-block: 5px;
+					border-inline-start: 1px dashed #f1f1f1;
+					padding-inline-start: 6px;
+					padding-block-start: 8px;
+					display: flex;
+					flex-direction: column;
+					gap: 0.5rem;
+
+					.card {
+						display: flex;
+						flex-direction: column;
+						gap: 4px;
+						padding-inline-end: 6px;
+
+						.header {
+							border-block-end: 1px solid #000;
+							margin-inline-end: -6px;
+							img {
+								image-rendering: pixelated;
+							}
+						}
+					}
+				}
+			}
+
+			> .bottom {
+				position: absolute;
+				bottom: 0;
+				inline-size: 100%;
+				> .container {
+					position: relative;
+					inline-size: 100%;
+					> .shadow {
+						position: absolute;
+						left: -4px;
+						inline-size: calc(100% + 8px);
+						block-size: 4px;
+						display: flex;
+						color: #721717;
+
+						> .middle {
+							inline-size: 100%;
+							block-size: 4px;
+							background-color: #721717;
+						}
+					}
+
+					> .line {
+						position: absolute;
+						left: -4px;
+						top: 4px;
+						inline-size: calc(100% + 8px);
+						display: flex;
+
+						> .start {
+							inline-size: 240px;
+							block-size: 13px;
+							background-color: #9b1919;
+							border-block: 1px solid;
+							border-inline-start: 1px solid;
+							border-color: #fff;
+						}
+
+						> .connector {
+							margin-inline-start: -1px;
+							inline-size: 13px;
+							block-size: 24px;
+							background-image: url("../assets/bottom-connector.svg");
+						}
+
+						> .end {
+							inline-size: 100%;
+							block-size: 23px;
+							background-color: #9b1919;
+							border-block: 1px solid;
+							border-inline-end: 1px solid;
+							border-color: #fff;
+						}
+					}
+				}
+			}
+		}
+	}
+</style>

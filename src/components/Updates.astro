@@ -1,0 +1,65 @@
+<div class="updates">
+	<div class="container">
+		<div class="dates"></div>
+		<div class="statuses"></div>
+	</div>
+</div>
+
+<style>
+	.updates {
+		margin-block: 0.75rem;
+		border-block: 1px dashed #f1f1f1;
+		block-size: 100%;
+
+		.container {
+			position: relative;
+			display: flex;
+			block-size: 100%;
+			padding-inline-start: 0.75rem;
+			padding-block-start: 1.25rem;
+			padding-block-end: 0.75rem;
+
+			> .dates {
+				position: relative;
+				inline-size: 72px;
+				text-align: end;
+				padding-inline-end: 0.25rem;
+				&::before {
+					content: "";
+					position: absolute;
+					top: -11px;
+					inline-size: 72px;
+					block-size: 12px;
+					background-image: url("../assets/updates.gif");
+					background-repeat: no-repeat;
+					image-rendering: pixelated;
+					border-bottom: 1px solid #000;
+				}
+				> span {
+					margin-inline-start: -0.75rem;
+				}
+			}
+
+			> .statuses {
+				flex: 1;
+				padding-inline-start: 0.375rem;
+				border-block-end: 1px solid #000;
+				border-inline-start: 1px solid #000;
+			}
+
+			> .dates,
+			.statuses {
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+				padding-block-start: 0.25rem;
+				> span {
+					font-size: 10px;
+					line-height: 1;
+
+					white-space: nowrap;
+				}
+			}
+		}
+	}
+</style>
