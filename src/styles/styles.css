@@ -46,14 +46,44 @@
 		font-weight: 400;
 		font-style: normal;
 		font-variation-settings: "ELSH" 0;
+		overscroll-behavior: none;
+		background-color: #304561;
 	}
+
 	body {
-		block-size: 90svh;
+		overscroll-behavior: none;
+	}
+
+	.page-background {
+		position: fixed;
+		inset: 0;
+		min-block-size: 100lvh;
+		background-color: #304561;
 		background-image: url("@/assets/background.svg");
 		background-position: bottom left;
 		background-repeat: repeat-x;
-		background-color: #304561;
 		background-size: 800px;
-		overflow: hidden;
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.safari-bottom-tint {
+		display: none;
+	}
+
+	@supports (-webkit-touch-callout: none) {
+		.safari-bottom-tint {
+			display: block;
+			position: fixed;
+			inset-inline: 0;
+			bottom: 0;
+			block-size: 12px;
+			background-color: #888c92; /* matches the SVG skyline bottom */
+			z-index: 9999;
+			pointer-events: none;
+			/* invisible to the user, but still readable by Safari's tint sampler */
+			-webkit-mask-image: linear-gradient(transparent, transparent);
+			mask-image: linear-gradient(transparent, transparent);
+		}
 	}
 }

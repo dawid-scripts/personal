@@ -24,11 +24,15 @@ import heliumBadge from "@/assets/badges/helium.gif";
 	.badges {
 		display: flex;
 		justify-content: space-between;
+		align-items: center;
 		padding-inline: 0.75rem;
+		border-block-start: 1px dashed #f1f1f1;
+		gap: 0.25rem;
+		flex: 1;
 
 		a {
-			inline-size: 88px;
-			block-size: 31px;
+			max-inline-size: 88px;
+			max-block-size: 31px;
 
 			img {
 				image-rendering: pixelated;

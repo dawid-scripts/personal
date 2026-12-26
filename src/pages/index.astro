@@ -25,7 +25,10 @@ import Links from "@/components/Links.astro";
 			sizes="180x180"
 			href="/apple-touch-icon.png"
 		/>
-		<meta name="viewport" content="width=device-width" />
+		<meta
+			name="viewport"
+			content="width=device-width, viewport-fit=cover"
+		/>
 		<meta name="generator" content={Astro.generator} />
 		<title>dawid.cc</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,12 +45,14 @@ import Links from "@/components/Links.astro";
 				<Updates slot="fallback" placeholder />
 			</Updates>
 			<Badges />
-
 			<NowPlaying slot="sidebar" client:load />
 			<Hardware slot="sidebar" server:defer>
 				<Hardware slot="fallback" placeholder />
 			</Hardware>
 			<Links slot="sidebar" />
+			<Badges slot="sidebar" />
 		</Window>
+		<div class="page-background" aria-hidden="true"></div>
+		<div class="safari-bottom-tint" aria-hidden="true"></div>
 	</body>
 </html>
