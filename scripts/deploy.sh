@@ -7,7 +7,8 @@ if [[ -z "$TAG" ]]; then
 	exit 2
 fi
 
-USER_HOME="$(getent passwd "$(id -un)" | cut -d: -f6)"
+USER_HOME="$(getent passwd "$(id -un)" 2>/dev/null | cut -d: -f6 || true)"
+USER_HOME="${USER_HOME:-$HOME}"
 DOCKER_DIR="${DOCKER_DIR:-$USER_HOME/docker}"
 STATE_DIR="${DEPLOY_STATE_DIR:-$DOCKER_DIR/.personal-deploy-state}"
 PREVIOUS_TAG_FILE="$STATE_DIR/previous-tag"
