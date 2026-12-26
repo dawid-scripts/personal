@@ -12,8 +12,21 @@ services:
       DB_PATH: /app/data/db.sqlite
     volumes:
       - ./data:/app/data
-    ports:
-      - "127.0.0.1:4321:4321"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      app:
+        condition: service_healthy
     restart: unless-stopped
     logging:
       driver: json-file

@@ -19,6 +19,7 @@ pnpm-debug.log*
 
 # local data
 data/
+app.db*
 
 # macOS-specific files
 .DS_Store

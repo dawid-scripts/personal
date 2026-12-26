@@ -59,9 +59,7 @@
 	});
 
 	const progress = $derived(
-		track && track.durationMs > 0
-			? Math.min(position / track.durationMs, 1)
-			: 0,
+		track && track.durationMs > 0 ? Math.min(position / track.durationMs, 1) : 0
 	);
 
 	const formatTime = (time: number) => {
@@ -117,10 +115,7 @@
 			</div>
 			<div class="progress">
 				{#if track}
-					<div
-						class="passed"
-						style:inline-size={`${progress * 100}%`}
-					></div>
+					<div class="passed" style:inline-size={`${progress * 100}%`}></div>
 				{/if}
 			</div>
 		</div>
