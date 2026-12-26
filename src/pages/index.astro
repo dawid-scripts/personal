@@ -1,6 +1,12 @@
 ---
-import "../styles/styles.css";
-import Window from "../components/Window.astro";
+import "@/styles/styles.css";
+import Window from "@/components/Window.astro";
+import About from "@/components/About.astro";
+import Updates from "@/components/Updates.astro";
+import Badges from "@/components/Badges.astro";
+import NowPlaying from "@/components/NowPlaying.svelte";
+import Hardware from "@/components/Hardware.astro";
+import Links from "@/components/Links.astro";
 ---
 
 <html lang="en">
@@ -30,6 +36,18 @@ import Window from "../components/Window.astro";
 		/>
 	</head>
 	<body>
-		<Window />
+		<Window>
+			<About />
+			<Updates server:defer>
+				<Updates slot="fallback" placeholder />
+			</Updates>
+			<Badges />
+
+			<NowPlaying slot="sidebar" client:load />
+			<Hardware slot="sidebar" server:defer>
+				<Hardware slot="fallback" placeholder />
+			</Hardware>
+			<Links slot="sidebar" />
+		</Window>
 	</body>
 </html>

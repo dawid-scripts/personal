@@ -1,5 +1,5 @@
 ---
-import header from "../assets/links.gif";
+import header from "@/assets/links.gif";
 
 const links = [
 	["https://svelte.dev/", "Svelte"],
@@ -17,7 +17,9 @@ const links = [
 	</div>
 	<div class="links">
 		{links.map(([href, text]) => (
-			<a href={href}>{text}</a>
+			<a href={href} target="_blank">
+				{text}
+			</a>
 		))}
 	</div>
 </div>

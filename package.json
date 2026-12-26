@@ -11,12 +11,17 @@
 		"fmt:check": "oxfmt --check"
 	},
 	"dependencies": {
-		"@astrojs/svelte": "^9.1.5",
-		"astro": "^7.4.11",
-		"svelte": "^5.57.3",
+		"@astrojs/node": "11.2.1",
+		"@astrojs/svelte": "9.1.7",
+		"@fileshed/kysely-node-sqlite": "^0.1.0",
+		"astro": "7.5.2",
+		"kysely": "^0.29.10",
+		"svelte": "^5.63.0",
+		"systeminformation": "^6.3.2",
 		"typescript": "^6.0.3"
 	},
 	"devDependencies": {
+		"@types/node": "^26.6.12",
 		"oxfmt": "^0.78.0"
 	},
 	"engines": {

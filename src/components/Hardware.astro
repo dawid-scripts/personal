@@ -1,0 +1,167 @@
+---
+import header from "@/assets/hardware.gif";
+import icon from "@/assets/x220.gif";
+import { uptime } from "node:os";
+import si from "systeminformation";
+
+interface Props {
+	placeholder?: boolean;
+}
+
+const { placeholder = false } = Astro.props;
+
+const GiB = 1024 ** 3;
+
+const formatUptime = (seconds: number) => {
+	const d = Math.floor(seconds / 86400);
+	const h = Math.floor((seconds % 86400) / 3600);
+	const m = Math.floor((seconds % 3600) / 60);
+	return `${d}d, ${h}h, ${m}m`;
+};
+
+const getHardwareInfo = async () => {
+	const [os, mem, disks] = await Promise.all([
+		si.osInfo(),
+		si.mem(),
+		si.fsSize(),
+	]);
+
+	// Root filesystem on Linux/macOS, C: on Windows, otherwise the first one
+	const disk =
+		disks.find((d) => d.mount === "/") ??
+		disks.find((d) => d.mount === "C:") ??
+		disks[0];
+
+	const name = os.distro.replace(" GNU/Linux", "");
+	const osName = name.includes(os.release) ? name : `${name} ${os.release}`;
+
+	return {
+		os: osName,
+		uptime: formatUptime(uptime()),
+		memory: `${(mem.active / GiB).toFixed(2)}/${(mem.total / GiB).toFixed(2)} GiB`,
+		disk: disk
+			? `${(disk.used / GiB).toFixed(1)}/${(disk.size / GiB).toFixed(1)} GB`
+			: "N/A",
+	};
+};
+
+const info = placeholder
+	? { os: "…", uptime: "…", memory: "…", disk: "…" }
+	: await getHardwareInfo();
+---
+
+<div class="card">
+	<div class="header">
+		<img src={header.src} alt="" />
+	</div>
+	<div class="hardware">
+		<div class="head">
+			<div class="icon">
+				<img src={icon.src} alt="" />
+			</div>
+			<div class="info">
+				<p>dawid@x220</p>
+				<span>Thinkpad X220</span>
+			</div>
+		</div>
+		<table>
+			<tbody>
+				<tr>
+					<th scope="row">OS</th>
+					<td>{info.os}</td>
+				</tr>
+				<tr>
+					<th scope="row">Uptime</th>
+					<td>{info.uptime}</td>
+				</tr>
+			</tbody>
+
+			<tbody>
+				<tr>
+					<th scope="row">Memory</th>
+					<td>{info.memory}</td>
+				</tr>
+			</tbody>
+
+			<tbody>
+				<tr>
+					<th scope="row">Disk</th>
+					<td>{info.disk}</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<style>
+	.hardware {
+		padding: 2px;
+		display: flex;
+		flex-direction: column;
+
+		.head {
+			display: flex;
+			gap: 3px;
+			> .icon {
+				inline-size: 40px;
+				block-size: 40px;
+				margin-inline-start: -2px;
+
+				img {
+					object-fit: cover;
+				}
+			}
+
+			> .info {
+				padding-block-start: 3px;
+				display: flex;
+				flex-direction: column;
+				line-height: 1;
+
+				> p {
+					font-size: 13px;
+				}
+
+				> span {
+					font-size: 11px;
+					color: #3a3a3a;
+				}
+			}
+		}
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 10px;
+			border: 1px solid #000;
+		}
+
+		tbody + tbody {
+			border-top: 1px solid currentColor;
+		}
+
+		th,
+		td {
+			padding-inline: 4px;
+			line-height: 1.1;
+			text-align: left;
+			font-weight: 400;
+			vertical-align: top;
+			overflow-wrap: anywhere;
+		}
+		th {
+			width: 34%;
+			white-space: nowrap;
+			color: #3a3a3a;
+		}
+		td {
+			border-left: 1px solid currentColor;
+		}
+
+		tbody tr:first-child > * {
+			padding-top: 4px;
+		}
+		tbody tr:last-child > * {
+			padding-bottom: 4px;
+		}
+	}
+</style>

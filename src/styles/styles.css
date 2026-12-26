@@ -49,7 +49,7 @@
 	}
 	body {
 		block-size: 90svh;
-		background-image: url("../assets/background.svg");
+		background-image: url("@/assets/background.svg");
 		background-position: bottom left;
 		background-repeat: repeat-x;
 		background-color: #304561;
