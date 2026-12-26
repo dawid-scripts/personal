@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { requireEnv } from "@/utils/env";
 
 function randomHex(bytesCount: number) {
 	const bytes = crypto.getRandomValues(new Uint8Array(bytesCount));
@@ -6,8 +7,7 @@ function randomHex(bytesCount: number) {
 }
 
 const auth = (() => {
-	const password = import.meta.env.NAVIDROME_PASSWORD;
-	if (!password) throw new Error("NAVIDROME_PASSWORD is not set");
+	const password = requireEnv("NAVIDROME_PASSWORD");
 
 	const salt = randomHex(8);
 	const token = createHash("md5")
@@ -18,7 +18,7 @@ const auth = (() => {
 
 export function buildSubsonicParams(extra = {}) {
 	return new URLSearchParams({
-		u: import.meta.env.NAVIDROME_USERNAME,
+		u: requireEnv("NAVIDROME_USERNAME"),
 		s: auth.salt,
 		t: auth.token,
 		v: "1.16.1",
@@ -33,7 +33,7 @@ export async function fetchSubsonic<K extends keyof SubsonicEndpoints>(
 	extraParams: Record<string, string> = {}
 ): Promise<SubsonicEndpoints[K]> {
 	const query = buildSubsonicParams(extraParams);
-	const response = await fetch(`${import.meta.env.NAVIDROME_URL}/rest/${endpoint}.view?${query}`, {
+	const response = await fetch(`${requireEnv("NAVIDROME_URL")}/rest/${endpoint}.view?${query}`, {
 		cache: "no-store"
 	});
 
@@ -61,7 +61,7 @@ export async function fetchSubsonicCoverArt(coverArtId: string, size = 128): Pro
 		size: String(size),
 		square: "true"
 	});
-	const response = await fetch(`${import.meta.env.NAVIDROME_URL}/rest/getCoverArt?${query}`, {
+	const response = await fetch(`${requireEnv("NAVIDROME_URL")}/rest/getCoverArt?${query}`, {
 		cache: "no-store"
 	});
 

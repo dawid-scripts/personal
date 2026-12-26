@@ -1,0 +1,14 @@
+.git
+.github
+.vscode
+.idea
+.astro
+node_modules
+dist
+data
+app.db*
+.env
+.env.*
+*.log
+.DS_Store
+README.md

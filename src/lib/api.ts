@@ -18,7 +18,7 @@ function timingSafeEqualString(a: string, b: string): boolean {
 }
 
 export function requireApiKey(key: unknown): Response | null {
-	const expectedKey = import.meta.env.API_KEY;
+	const expectedKey = process.env.API_KEY;
 
 	if (!expectedKey) {
 		console.error("API_KEY is not configured");

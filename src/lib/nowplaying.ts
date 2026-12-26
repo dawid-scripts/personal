@@ -20,7 +20,7 @@ export async function getNowPlaying(): Promise<NowPlayingState> {
 	try {
 		const data = await fetchSubsonic("getNowPlaying");
 		const entries = data.nowPlaying?.entry ?? [];
-		const ownEntries = entries.filter((e) => e.username === import.meta.env.NAVIDROME_USERNAME);
+		const ownEntries = entries.filter((e) => e.username === process.env.NAVIDROME_USERNAME);
 		const entry = (ownEntries.length > 0 ? ownEntries : entries)[0] ?? null;
 
 		const isStopped =

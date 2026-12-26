@@ -4,7 +4,7 @@ import { Kysely, sql } from "kysely";
 import { NodeSqliteDialect } from "@fileshed/kysely-node-sqlite";
 import { type Database } from "./types";
 
-const configuredPath = process.env.DB_PATH || import.meta.env.DB_PATH;
+const configuredPath = process.env.DB_PATH;
 const location = resolve(configuredPath || "data/app.db");
 
 mkdirSync(dirname(location), { recursive: true });

@@ -1,3 +1,5 @@
+import { requireEnv } from "@/utils/env";
+
 export interface LastPlayedTrack {
 	id: string;
 	title: string;
@@ -27,7 +29,7 @@ interface ListenBrainzListen {
 }
 
 export async function fetchLastListen(): Promise<LastPlayedTrack | null> {
-	const username = import.meta.env.LISTENBRAINZ_USERNAME;
+	const username = requireEnv("LISTENBRAINZ_USERNAME");
 	if (!username) throw new Error("LISTENBRAINZ_USERNAME is not set");
 
 	const response = await fetch(
