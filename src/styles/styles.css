@@ -52,6 +52,7 @@
 
 	body {
 		overscroll-behavior: none;
+		background-color: #304561;
 	}
 
 	.page-background {
@@ -63,8 +64,9 @@
 		background-position: bottom left;
 		background-repeat: repeat-x;
 		background-size: 800px;
-		z-index: -1;
+		z-index: 0;
 		pointer-events: none;
+		transform: translateZ(0);
 	}
 
 	.safari-bottom-tint {
@@ -78,12 +80,12 @@
 			inset-inline: 0;
 			bottom: 0;
 			block-size: 12px;
-			background-color: #888c92; /* matches the SVG skyline bottom */
+			background-color: #888c92;
 			z-index: 9999;
 			pointer-events: none;
-			/* invisible to the user, but still readable by Safari's tint sampler */
-			-webkit-mask-image: linear-gradient(transparent, transparent);
-			mask-image: linear-gradient(transparent, transparent);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
 		}
 	}
 }
