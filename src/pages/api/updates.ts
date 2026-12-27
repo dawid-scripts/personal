@@ -20,6 +20,8 @@ export const POST: APIRoute = async ({ request }) => {
 		return json({ error: validation.error }, 400);
 	}
 
+	validation.text = validation.text.charAt(0).toLowerCase() + validation.text.slice(1);
+
 	try {
 		const update = await addUpdate(validation.text);
 		return json({ success: true, update }, 201);
