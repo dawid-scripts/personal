@@ -81,7 +81,6 @@
 
 		@media (width < 630px) {
 			margin-block-start: 3rem;
-			overflow-x: clip;
 		}
 
 		> .frame {
@@ -143,6 +142,10 @@
 						inline-size: calc(100% + 1rem - 28px);
 						left: 52px;
 						top: 15px;
+
+						@media (width < 630px) {
+							inline-size: calc(100% + 1rem - 35px);
+						}
 						display: grid;
 						grid-template-columns: auto 1fr auto;
 						> .start {
