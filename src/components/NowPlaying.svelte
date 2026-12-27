@@ -70,6 +70,27 @@
 	};
 </script>
 
+{#snippet scrollText(text: string | undefined, as: "p" | "span")}
+	{let boxWidth = $state(0)}
+	{let textWidth = $state(0)}
+	{let overflows = $derived(textWidth > boxWidth)}
+
+	<div class="scroller" bind:clientWidth={boxWidth}>
+		<svelte:element
+			this={as}
+			class={["track", { scroll: overflows }]}
+			style:--duration="{(textWidth + 16) / 24 / 0.8}s"
+		>
+			<span class="copy">
+				<span class="label" bind:offsetWidth={textWidth}>{text}</span>
+			</span>
+			{#if overflows}
+				<span class="copy" aria-hidden="true">{text}</span>
+			{/if}
+		</svelte:element>
+	</div>
+{/snippet}
+
 <div class="card">
 	<div class="header">
 		{#if !loaded}
@@ -92,11 +113,11 @@
 					<p>Loading track...</p>
 					<span>Loading artist...</span>
 				{:else if track}
-					<p>{track.title}</p>
-					<span>{track.artist}</span>
+					{@render scrollText(track.title, "p")}
+					{@render scrollText(track.artist, "span")}
 				{:else if lastPlayed}
-					<p>{lastPlayed.title}</p>
-					<span>{lastPlayed.artist}</span>
+					{@render scrollText(lastPlayed.title, "p")}
+					{@render scrollText(lastPlayed.artist, "span")}
 				{:else}
 					<p>Not playing</p>
 					<span></span>
@@ -131,7 +152,8 @@
 
 		> .song {
 			display: flex;
-			gap: 8px;
+			position: relative;
+
 			> .cover {
 				flex-shrink: 0;
 				border: 1px solid #0003;
@@ -149,20 +171,84 @@
 				line-height: 1;
 				max-width: 100%;
 				min-width: 0;
+				overflow: hidden;
+				margin-inline-end: -8px;
 
-				> p {
-					font-size: 13px;
-					overflow: hidden;
-					text-overflow: ellipsis;
-					white-space: nowrap;
+				&:before {
+					content: "";
+					position: absolute;
+					top: 0;
+					left: calc(2rem + 2px);
+					inline-size: 8px;
+					block-size: 100%;
+					background: linear-gradient(to right, #bbb, transparent);
+					z-index: 2;
 				}
 
-				> span {
+				&:after {
+					content: "";
+					position: absolute;
+					top: 0;
+					right: -8px;
+					inline-size: 10px;
+					block-size: 100%;
+					background: linear-gradient(to left, #bbb, transparent);
+				}
+
+				.scroller {
+					white-space: nowrap;
+					padding-inline-start: 6px;
+
+					p,
+					span {
+						margin-inline-start: 0;
+					}
+
+					> .track {
+						display: flex;
+						inline-size: max-content;
+						margin: 0;
+
+						span {
+							font-size: inherit;
+							color: inherit;
+						}
+
+						.label {
+							display: inline-block;
+						}
+
+						&.scroll {
+							animation: scroll var(--duration) linear infinite;
+							animation-delay: 2s;
+
+							> .copy {
+								padding-inline-end: 16px;
+							}
+						}
+
+						@media (prefers-reduced-motion: reduce) {
+							&.scroll {
+								animation: none;
+							}
+
+							> [aria-hidden] {
+								display: none;
+							}
+						}
+					}
+				}
+
+				p {
+					font-size: 13px;
+					color: #000;
+					margin-inline-start: 6px;
+				}
+
+				span {
 					font-size: 11px;
 					color: #3a3a3a;
-					overflow: hidden;
-					text-overflow: ellipsis;
-					white-space: nowrap;
+					margin-inline-start: 6px;
 				}
 			}
 		}
@@ -211,6 +297,22 @@
 					}
 				}
 			}
+		}
+	}
+
+	@keyframes scroll {
+		0%,
+		20% {
+			transform: translateX(0);
+		}
+
+		100% {
+			transform: translateX(-50%);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.scroll {
+			animation: none;
 		}
 	}
 </style>
