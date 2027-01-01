@@ -59,9 +59,7 @@
 	});
 
 	const progress = $derived(
-		track && track.durationMs > 0
-			? Math.min(position / track.durationMs, 1)
-			: 0,
+		track && track.durationMs > 0 ? Math.min(position / track.durationMs, 1) : 0
 	);
 
 	const formatTime = (time: number) => {
@@ -105,11 +103,7 @@
 			<img src={nowPlayingHeader.src} alt="" />
 		{/if}
 	</div>
-	<div
-		class="now-playing"
-		aria-busy={!loaded}
-		data-paused={track?.paused || false}
-	>
+	<div class="now-playing" aria-busy={!loaded} data-paused={track?.paused || false}>
 		<div class="song">
 			<div class="cover">
 				<span class="pause" role="img" aria-label="Paused"></span>
@@ -143,10 +137,7 @@
 			</div>
 			<div class="progress">
 				{#if track}
-					<div
-						class="passed"
-						style:inline-size={`${progress * 100}%`}
-					></div>
+					<div class="passed" style:inline-size={`${progress * 100}%`}></div>
 				{/if}
 			</div>
 		</div>
@@ -189,8 +180,7 @@
 					z-index: 2;
 					inline-size: 11px;
 					block-size: 14px;
-					backdrop-filter: blur(40px) grayscale(1) contrast(100)
-						invert(1);
+					backdrop-filter: blur(40px) grayscale(1) contrast(100) invert(1);
 					mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='14'><path d='M0 0h4v14H0zM7 0h4v14H7z'/></svg>")
 						no-repeat;
 					display: none;
